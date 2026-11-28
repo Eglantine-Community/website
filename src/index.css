@@ -47,15 +47,27 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keep the canvas below the footer painted in the footer's colour, so
+       overscrolling past the page end doesn't reveal the logo background. */
+    background-color: var(--panel);
+    overscroll-behavior-y: none;
   }
   body {
     @apply bg-page font-sans text-fg antialiased transition-colors duration-200;
+    overscroll-behavior-y: none;
   }
   :focus-visible {
     outline: 3px solid var(--color-hip);
     outline-offset: 3px;
     border-radius: 4px;
   }
+}
+
+/* Extend the footer colour past the end of the document, so overscrolling
+   (or a page shorter than the viewport) never reveals the logo background
+   underneath the footer. */
+.footer-fill {
+  box-shadow: 0 100vh 0 var(--panel);
 }
 
 .logo-field {

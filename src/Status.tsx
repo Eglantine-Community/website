@@ -7,11 +7,17 @@ const WORKS: string[] = [
   "First party support NUP (and soon V2)",
   "OOT Runs cleanly with some minor graphic glitches",
 ];
-const KNOWN_ISSUES: string[] = ["AMD GPU Issues", "OOT Performances"];
+const KNOWN_ISSUES: string[] = [
+  "AMD GPU Issues",
+  "Still needs optimizations for 60 FPS on entry level/ middle GPUs",
+];
 
 export default function Status() {
   return (
-    <section id="status" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section
+      id="status"
+      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24"
+    >
       <div className="border-l-4 border-hip pl-6">
         <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
           Project status

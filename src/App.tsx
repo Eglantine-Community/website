@@ -1,6 +1,6 @@
 import Downloads from "./Downloads";
 import ThemeToggle from "./ThemeToggle";
-import { DISCORD_URL, EDEN_URL, REPO_URL, SITE_NAME } from "./config";
+import { DISCORD_URL, DOCS_URL, EDEN_URL, REPO_URL, SITE_NAME } from "./config";
 import EglantineLogo from "./assets/logo.png";
 import { FaDiscord, FaGithub } from "react-icons/fa";
 import Status from "./Status";
@@ -33,6 +33,12 @@ export default function App() {
               className="hidden transition-all duration-200 hover:-translate-y-0.5 hover:text-rose min-[360px]:inline"
             >
               About
+            </a>
+            <a
+              href={DOCS_URL}
+              className="hidden transition-all duration-200 hover:-translate-y-0.5 hover:text-rose min-[400px]:inline"
+            >
+              Docs
             </a>
             <a
               href="#download"
@@ -113,8 +119,8 @@ export default function App() {
           <Faq />
         </main>
 
-        <footer className="border-t border-fg/15">
-          <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 text-sm leading-relaxed text-fg/70 sm:px-6 sm:py-12 md:flex-row md:justify-between">
+        <footer className="footer-fill border-t border-panel-fg/15 bg-panel text-panel-fg">
+          <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 text-sm leading-relaxed text-panel-fg/70 sm:px-6 sm:py-12 md:flex-row md:justify-between">
             <p className="max-w-[60ch]">
               Eglantine doesn't include or distribute games, firmware or
               encryption keys. You must dump them from a console you own.
@@ -124,11 +130,14 @@ export default function App() {
 
             <nav aria-label="Footer" className="flex shrink-0 gap-8 sm:gap-12">
               <div className="flex flex-col gap-2">
-                <span className="font-display font-semibold text-fg">
+                <span className="font-display font-semibold text-panel-fg">
                   Project
                 </span>
                 <a href={REPO_URL} className="hover:text-rose">
                   GitHub
+                </a>
+                <a href={DOCS_URL} className="hover:text-rose">
+                  Documentation
                 </a>
                 <a href={`${REPO_URL}/releases`} className="hover:text-rose">
                   Releases
@@ -138,7 +147,7 @@ export default function App() {
                 </a>
               </div>
               <div className="flex flex-col gap-2">
-                <span className="font-display font-semibold text-fg">
+                <span className="font-display font-semibold text-panel-fg">
                   Community
                 </span>
                 <a href={DISCORD_URL} className="hover:text-rose">
