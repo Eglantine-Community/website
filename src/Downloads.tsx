@@ -72,7 +72,7 @@ const VARIANT_LABEL: Record<Variant, string> = {
 };
 const VARIANT_ORDER: Variant[] = ["pgo", "standard"];
 
-const FORMAT_ORDER = ["dmg", "AppImage", "zip", "tar.gz", "apk"];
+const FORMAT_ORDER = ["dmg", "AppImage", "zip", "tar.gz", "APK"];
 
 // Nix builds are published through the project's flake (and Cachix), not as
 // GitHub release files.
@@ -92,7 +92,14 @@ function parseBuild(asset: Asset): Build | null {
     platform: m[1].toLowerCase() as Platform,
     arch: m[2].toLowerCase() as Arch,
     variant: m[3] ? "pgo" : "standard",
-    format: ext === "tar.gz" ? "tar.gz" : ext === "appimage" ? "AppImage" : ext,
+    format:
+      ext === "tar.gz"
+        ? "tar.gz"
+        : ext === "appimage"
+          ? "AppImage"
+          : ext === "apk"
+            ? "APK"
+            : ext,
     asset,
   };
 }
