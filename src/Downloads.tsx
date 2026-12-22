@@ -79,10 +79,11 @@ const FORMAT_ORDER = ["dmg", "AppImage", "zip", "tar.gz", "APK"];
 const NIX_FLAKE = "github:Eglantine-Community/Eglantine";
 const NIX_ARCH = "x86_64 / aarch64";
 
-// Matches e.g. "eglantine-linux-x86_64-pgo.AppImage" and the
-// "<commit>-windows-x86_64.zip" names used by branch builds.
+// Matches both the legacy "eglantine-linux-x86_64-pgo.AppImage" names and
+// the versioned "eglantine_v1.1.0_linux-x86_64.AppImage" /
+// "eglantine_daily-20261222_windows-x86_64.zip" names.
 const BUILD_RE =
-  /(?:^|-)(windows|linux|macos|android)-(x86_64|aarch64|arm64)(?:-(pgo))?\.(AppImage|tar\.gz|zip|dmg|apk)$/i;
+  /(?:^|[_-])(windows|linux|macos|android)-(x86_64|aarch64|arm64)(?:-(pgo))?\.(AppImage|tar\.gz|zip|dmg|apk)$/i;
 
 function parseBuild(asset: Asset): Build | null {
   const m = BUILD_RE.exec(asset.name);
