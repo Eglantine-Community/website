@@ -2,14 +2,12 @@ import { REPO_URL } from "./config";
 
 // Keep these honest and up to date. Replace the TODO lines with real information.
 const WORKS: string[] = [
-  "Mario Kart World runs on most hardware at minimum 30FPS",
-  "Splatoon raiders also runs well",
-  "First party support NUP (and soon V2)",
-  "OOT Runs cleanly with some minor graphic glitches",
+  "Most common Nintendo games run at 60fps on mid hardware: Ocarina Of Time, Mario Kart World, Splatoon Raiders",
+  ">60fps on high end computers",
+  "First party NVN VTX-HLE support",
 ];
 const KNOWN_ISSUES: string[] = [
-  "AMD GPU Issues",
-  "Still needs optimizations for 60 FPS on entry level/ middle GPUs",
+  "Low VRAM/RAM computers like <8GB RAM & <6GB VRAM may runout after some gameplay.",
 ];
 
 export default function Status() {
@@ -23,8 +21,8 @@ export default function Status() {
           Project status
         </h2>
         <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-fg/80">
-          Eglantine is in early development. Expect crashes, missing features
-          and builds that change daily.
+          Eglantine is now stable and works on most games on most computers !
+          Benchmarks coming soon.
         </p>
       </div>
 
