@@ -53,7 +53,9 @@ export default function LogoBackground() {
               {
                 "--lane-index": lane,
                 "--lane-offset": `${(lane - center) * layout.spacing}px`,
-                "--lane-duration": `${10 + variation * 1.2}s`,
+                // The track loops one tile per cycle at the original speed.
+                // Keep the original delay so the pattern phase matches.
+                "--lane-duration": `${(10 + variation * 1.2) / 4}s`,
                 "--lane-delay": `${lane * -2.3}s`,
                 "--lane-bob-duration": `${6.5 + variation * 0.65}s`,
                 "--lane-bob-delay": `${lane * -0.8}s`,

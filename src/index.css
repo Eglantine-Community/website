@@ -77,27 +77,23 @@
   overflow: hidden;
   pointer-events: none;
   user-select: none;
-  filter: blur(2px) saturate(0.82);
-  -webkit-mask-image: radial-gradient(
-    ellipse 105% 90% at 50% 45%,
-    #000 35%,
-    rgb(0 0 0 / 0.8) 70%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 105% 90% at 50% 45%,
-    #000 35%,
-    rgb(0 0 0 / 0.8) 70%,
-    transparent 100%
-  );
 }
 
+/* The radial fade replaces a mask on .logo-field. A mask or filter on the
+   animated container forces the whole full-screen background to be
+   recomposited every frame; a static overlay is cheap. */
 .logo-field::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
+    radial-gradient(
+      ellipse 105% 90% at 50% 45%,
+      transparent 35%,
+      color-mix(in srgb, var(--page) 20%, transparent) 70%,
+      var(--page) 100%
+    ),
     linear-gradient(135deg, var(--frost-warm), transparent 42%),
     radial-gradient(ellipse at 72% 18%, var(--frost-cool), transparent 55%);
 }
@@ -106,51 +102,54 @@
   --logo-size: clamp(30px, 4.4vw, 56px);
   --logo-pitch: calc(var(--logo-size) * 2);
   --lane-index: 0;
+  --lane-width: 180vmax;
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 240vmax;
-  height: calc(var(--logo-size) * 2);
-  margin-top: calc(var(--logo-size) * -1);
-  margin-left: -120vmax;
+  width: var(--lane-width);
+  height: calc(var(--logo-size) * 1.25);
+  margin-top: calc(var(--logo-size) * -0.625);
+  margin-left: calc(var(--lane-width) * -0.5);
   translate: 0 var(--lane-offset, 0px);
   rotate: -37deg;
-  animation: logo-lane-bob var(--lane-bob-duration, 7s) ease-in-out infinite
-    alternate;
-  animation-delay: var(--lane-bob-delay, 0s);
 }
 
 .logo-lane__track {
   position: absolute;
   inset: 0 auto 0 0;
   width: calc(100% + var(--logo-pitch));
+  /* logo-tile.png has the blur and desaturation baked in, so no runtime
+     filter is needed on this animated layer. */
   background-image: url("./assets/logo-tile.png");
   background-repeat: repeat-x;
-  background-position: 0 50%;
-  background-size: var(--logo-pitch) var(--logo-size);
+  /* Offset the pattern so its phase matches the original 240vmax lanes. */
+  background-position: calc(var(--lane-width) * 0.5 - 120vmax) 50%;
+  background-size: var(--logo-pitch) auto;
   opacity: var(--logo-bg-opacity);
-  animation: logo-lane-drift var(--lane-duration, 11s) linear infinite;
-  animation-delay: var(--lane-delay, 0s);
-  will-change: transform;
+  animation:
+    logo-lane-drift var(--lane-duration, 11s) linear infinite,
+    logo-lane-bob var(--lane-bob-duration, 7s) ease-in-out infinite alternate;
+  animation-delay: var(--lane-delay, 0s), var(--lane-bob-delay, 0s);
+  will-change: transform, translate;
 }
 
 .logo-lane:nth-child(even) .logo-lane__track {
-  animation-direction: reverse;
+  animation-direction: reverse, alternate;
   opacity: calc(var(--logo-bg-opacity) * 0.72);
 }
 
 @keyframes logo-lane-drift {
   to {
-    transform: translate3d(calc(var(--logo-pitch) * -4), 0, 0);
+    transform: translate3d(calc(var(--logo-pitch) * -1), 0, 0);
   }
 }
 
 @keyframes logo-lane-bob {
   from {
-    transform: translateY(-7px);
+    translate: 0 -7px;
   }
   to {
-    transform: translateY(7px);
+    translate: 0 7px;
   }
 }
 
